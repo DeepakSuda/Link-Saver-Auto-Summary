@@ -1,188 +1,159 @@
-Link Saver + Auto-Summary
-A full-stack bookmark manager with automatic summaries using the Jina AI API.
+# Link Saver + Auto-Summary
 
-✨ Features
-User Auth: Sign up and log in with email/password (JWT-based)
+This is a personal bookmark manager where you can save links, tag them, and even get automatic summaries for the pages using the Jina AI API. Built with Next.js, MongoDB, and a bit of drag-and-drop magic.
 
-Save Bookmarks: Store URLs with titles and favicons
+---
 
-AI Summaries: Summarize links automatically using Jina AI
+## Features
 
-Tagging: Add custom tags to organize your bookmarks
+- Email/password authentication with JWT  
+- Save bookmarks with title, favicon, and optional tags  
+- Automatic page summaries via Jina AI  
+- Drag-and-drop support to reorder bookmarks  
+- Filter bookmarks by tag  
+- Dark mode toggle  
+- Mobile-friendly and responsive  
 
-Drag & Drop: Reorder bookmarks with ease
+---
 
-Dark Mode: Switch between light and dark themes
+## Tech Stack
 
-Responsive Design: Works smoothly on both mobile and desktop
+- **Frontend**: Next.js 14 (App Router), React 18, TypeScript  
+- **Backend**: API Routes in Next.js  
+- **Database**: MongoDB  
+- **Auth**: JWT with bcrypt  
+- **Styling**: Tailwind CSS  
+- **UI Components**: Headless UI, Heroicons  
+- **Toasts**: react-hot-toast  
 
-Real-Time Feedback: Instant UI updates after every action
+---
 
-🧰 Tech Stack
-Frontend: Next.js 14, React 18, TypeScript
+## Getting Started
 
-Backend: Next.js API Routes
+### Prerequisites
 
-Database: MongoDB
+- Node.js 18+  
+- MongoDB (local or Atlas)  
 
-Authentication: JWT + bcrypt
+---
 
-Styling: Tailwind CSS
+### 1. Clone the Repository
 
-Components: Headless UI, Heroicons
-
-Notifications: react-hot-toast
-
-⚙️ Setup Instructions
-Prerequisites
-Node.js v18+
-
-MongoDB (local or cloud)
-
-npm or yarn
-
-1. Clone the Repo
-bash
-Copy
-Edit
-git clone <repository-url>
+```bash
+git clone https://github.com/your-username/bookmark.git
 cd bookmark
-2. Install Dependencies
-bash
-Copy
-Edit
+```
+
+---
+
+### 2. Install Dependencies
+
+```bash
 npm install
-3. Configure Environment Variables
-Copy the example config:
+```
 
-bash
-Copy
-Edit
+---
+
+### 3. Set Up Environment Variables
+
+Copy the example environment config:
+
+```bash
 cp env.example .env.local
-Then update .env.local:
+```
 
-env
-Copy
-Edit
+Edit `.env.local` with your own config:
+
+```env
 MONGODB_URI=mongodb://localhost:27017/bookmarks
-JWT_SECRET=your-super-secret-jwt-key
-NEXTAUTH_SECRET=your-nextauth-secret-key
+JWT_SECRET=your-secret
+NEXTAUTH_SECRET=your-nextauth-secret
 NEXTAUTH_URL=http://localhost:3000
-4. Optional: Run Migration Script
-If you already have data and want to add bookmark order fields:
+```
 
-bash
-Copy
-Edit
-npm run migrate
-5. Start the Dev Server
-bash
-Copy
-Edit
+---
+
+### 4. Start the Development Server
+
+```bash
 npm run dev
-Visit http://localhost:3000
+```
 
-📡 API Endpoints
-Auth
-POST /api/v1/auth/register → Register a new user
+Visit: [http://localhost:3000](http://localhost:3000)
 
-POST /api/v1/auth/login → Login and receive a JWT
+---
 
-Bookmarks
-GET /api/v1/bookmarks → Fetch bookmarks (supports tag filters)
+## API Routes
 
-POST /api/v1/bookmarks → Save a new bookmark
+### Auth
 
-DELETE /api/v1/bookmarks/[id] → Delete a bookmark
+- `POST /api/v1/auth/register` → Register a new user  
+- `POST /api/v1/auth/login` → Log in and receive JWT token  
 
-PUT /api/v1/bookmarks/reorder → Reorder saved bookmarks
+### Bookmarks
 
-🚀 How to Use
-Register or Log In to get started
+- `GET /api/v1/bookmarks` → Fetch bookmarks (supports tag filter)  
+- `POST /api/v1/bookmarks` → Save a new bookmark  
+- `PUT /api/v1/bookmarks/reorder` → Update bookmark order  
+- `DELETE /api/v1/bookmarks/:id` → Delete a bookmark  
 
-Add a Bookmark with optional tags
+---
 
-The app automatically pulls the title and favicon
+## Summary Generation (Jina AI)
 
-A short summary is fetched using Jina AI
+- Automatically generates summaries for saved URLs  
+- API format used:  
+  ```
+  https://r.jina.ai/http://<target-url>
+  ```
+- No API key needed  
+- Approx. 60 requests/hour per IP  
+- Falls back gracefully on failure  
 
-Reorder bookmarks via drag-and-drop
+---
 
-Use the tag filter to organize your list
+## Folder Structure
 
-Delete unwanted bookmarks anytime
-
-Toggle dark/light mode from the UI
-
-🤖 Jina AI Summary Integration
-No API key required
-
-Summary endpoint format:
-
-ruby
-Copy
-Edit
-https://r.jina.ai/http://<URL_ENCODED_TARGET>
-Approx. 60 requests/hour per IP
-
-If summary fails, app shows a fallback message
-
-📁 Project Structure
-bash
-Copy
-Edit
+```
 bookmark/
-├── app/
-│   ├── api/v1/          # API routes
-│   ├── layout.tsx       # Root layout
-│   └── page.tsx         # Homepage
-├── components/          # Reusable components
-│   ├── AuthForm.tsx
-│   ├── BookmarkCard.tsx
-│   ├── BookmarkForm.tsx
-│   ├── Dashboard.tsx
-│   ├── Header.tsx
-│   └── TagFilter.tsx
-├── contexts/
-│   └── AuthContext.tsx
-├── lib/
-│   ├── auth.ts
-│   ├── mongodb.ts
-│   └── summary.ts
-├── types/
-│   └── index.ts
-└── package.json
-🧪 Development Commands
-bash
-Copy
-Edit
-npm run dev     # Start dev server
-npm run build   # Build for production
-npm run start   # Start prod server
-npm run lint    # Run ESLint
-🗃️ MongoDB Setup
-Install MongoDB locally or use MongoDB Atlas
+├── app/                # App directory (Next.js routing)
+│   └── api/v1/         # API routes (auth, bookmarks)
+├── components/         # UI components
+├── contexts/           # React context (auth state)
+├── lib/                # Utility logic (db, auth, summaries)
+├── types/              # TypeScript types
+├── public/             # Static assets
+├── styles/             # Global styles (Tailwind)
+└── .env.local          # Environment config
+```
 
-Create a database called bookmarks
+---
 
-The app will automatically create users and bookmarks collections
+## Scripts
 
-🚢 Deployment
-Run build:
+```bash
+npm run dev       # Start development server
+npm run build     # Build for production
+npm start         # Start production server
+npm run lint      # Run ESLint
+```
 
-bash
-Copy
-Edit
+---
+
+## Deployment
+
+1. Build the app:
+
+```bash
 npm run build
-Add your env vars on the hosting platform
+```
 
-Deploy using Vercel, Netlify, or another provider
+2. Set the environment variables on your hosting platform (Vercel, Netlify, etc.)
 
-🤝 Contributing
-Fork the repo
+3. Deploy and you're good to go.
 
-Create a new branch (git checkout -b feature/xyz)
+---
 
-Commit your changes
+## License
 
-Push and open a PR
+MIT
