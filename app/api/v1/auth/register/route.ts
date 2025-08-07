@@ -41,12 +41,15 @@ export async function POST(request: NextRequest) {
         const user = { ...newUser, _id: result.insertedId.toString() }
         const token = generateToken(user)
 
+        const { password: _, ...userWithoutPassword } = user
+
         return NextResponse.json<AuthResponse>({
             success: true,
             message: 'User registered successfully',
             token,
-            user: { ...user, password: undefined }
+            user: userWithoutPassword
         })
+
 
     } catch (error) {
         console.error('Registration error:', error)

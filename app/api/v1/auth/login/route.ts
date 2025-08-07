@@ -37,14 +37,14 @@ export async function POST(request: NextRequest) {
 
         const token = generateToken(user)
 
-        // Create a safe user object without password
+
         const { password: _, ...safeUser } = user
 
         return NextResponse.json<AuthResponse>({
             success: true,
             message: 'Login successful',
             token,
-            user: safeUser // No password field here
+            user: safeUser
         })
 
     } catch (error) {
